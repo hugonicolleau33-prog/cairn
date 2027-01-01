@@ -1,0 +1,46 @@
+@font-face { font-family: Playfair; font-style: italic; font-weight: 400 900; src: url(playfair-italique.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Pinyon; src: url(pinyon.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Jost; font-weight: 100 900; src: url(jost.woff2) format('woff2'); font-display: swap; }
+:root { color-scheme: light; --blanc: #FFFFFF; --poudre: #FFF3F6; --rose: #F7B3C8; --vif: #C2255C; --bordeaux: #5C0F2B; --doux: #86465B; --trait: #F6CBD8; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+/* Le vichy : deux jeux de bandes roses translucides qui se croisent. */
+body { color: var(--bordeaux); font: 400 1.125rem/1.5 Jost, system-ui, sans-serif; min-height: 100dvh; padding: calc(1.25rem + env(safe-area-inset-top)) 1.1rem calc(1.5rem + env(safe-area-inset-bottom));
+  background: repeating-linear-gradient(90deg, #F7B3C873 0 22px, #0000 22px 44px), repeating-linear-gradient(#F7B3C873 0 22px, #0000 22px 44px), var(--blanc); }
+main { max-width: 27rem; margin: auto; }
+h1, h2, blockquote { font-family: Playfair, Didot, Georgia, serif; font-style: italic; text-wrap: balance; }
+h1 { font-size: 2.1rem; font-weight: 600; line-height: 1.15; margin: .5rem 0 .75rem; }
+h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; margin-bottom: .4rem; }
+.signature { font: 400 3.6rem/1 Pinyon, cursive; color: var(--vif); }
+ol { padding-left: 1.3rem; margin: 1rem 0; text-align: left; } li { margin: .5rem 0; }
+
+/* La carte blanche nouée d'un ruban, comme une épingle. */
+.carte, .attention, #invitation, .reglages { background: var(--blanc); border-radius: 1.75rem; box-shadow: 0 10px 30px #C2255C24; }
+.carte { position: relative; margin-top: 4.25rem; padding: 4.5rem 1.5rem 2rem; text-align: center; }
+.noeud { position: absolute; top: -3.9rem; left: 50%; translate: -50%; width: 10rem; height: auto; }
+.attention, #invitation, .reglages { margin-top: 1rem; padding: 1.5rem; }
+.attention { background: var(--vif); color: var(--blanc); }
+header { display: flex; justify-content: space-between; gap: 1rem; width: fit-content; min-width: 100%; background: var(--blanc); border-radius: 2rem; padding: .45rem 1.1rem; font-size: 1rem; font-weight: 500; }
+#date::first-letter { text-transform: uppercase; }
+.citation { min-height: 25rem; display: flex; flex-direction: column; justify-content: center; }
+blockquote { font-size: 2.1rem; font-weight: 500; line-height: 1.22; margin: 1.25rem 0 1rem; } blockquote.long { font-size: 1.6rem; line-height: 1.3; }
+figcaption { color: var(--doux); font-size: 1rem; }
+
+label { display: block; font-weight: 500; margin: 1.25rem 0 .35rem; text-align: left; }
+input { font: inherit; color: inherit; background: var(--poudre); border: 1px solid #C77B93; border-radius: 1rem; padding: .6rem .9rem; min-height: 3rem; }
+form input { width: 100%; }
+.code { font-weight: 600; letter-spacing: .12em; white-space: nowrap; } #mon-code { font-size: 1.8rem; margin: .5rem 0 .25rem; color: var(--vif); }
+button { font: inherit; font-weight: 500; color: inherit; background: none; border: 1px solid #C77B93; border-radius: 2rem; min-height: 3rem; padding: .55rem 1.3rem; cursor: pointer; }
+.fort { width: 100%; background: var(--bordeaux); color: var(--blanc); border-color: transparent; margin-top: 1rem; }
+.lien { border: 0; text-decoration: underline; text-underline-offset: .2em; }
+form .lien { width: 100%; margin-top: .25rem; }
+button:disabled { opacity: .55; }
+:focus-visible { outline: 3px solid var(--vif); outline-offset: 2px; }
+.ligne { display: flex; align-items: center; gap: .75rem; margin-top: .9rem; }
+.ligne label { margin: 0; flex: 1; padding: .7rem 0; }
+.ligne [type=checkbox] { width: 1.5rem; height: 1.5rem; min-height: 0; accent-color: var(--vif); }
+.ligne [type=time]:disabled { opacity: .45; }
+#allumes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: var(--blanc); border-radius: 2rem; margin-top: 1rem; padding: .1rem 1.1rem; font-size: 1rem; }
+footer .lien { padding-inline: 0; }
+#avis { position: fixed; inset: auto 1.1rem calc(1.25rem + env(safe-area-inset-bottom)); max-width: 27rem; margin: auto; background: var(--bordeaux); color: var(--blanc); border-radius: 1.2rem; padding: .8rem 1.1rem; } #avis:empty { display: none; }

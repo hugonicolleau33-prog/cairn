@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nous deux</title>
+<meta name="description" content="Une citation et une petite attention chaque jour, pour deux">
+<meta name="theme-color" content="#FBD3DF">
+<meta name="apple-mobile-web-app-title" content="Nous deux">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="installer" class="carte" hidden>
+    <img class="noeud" src="noeud.svg" alt="" width="200" height="150">
+    <h1>Installez Nous deux sur votre iPhone</h1>
+    <p>L’iPhone n’autorise les rappels que pour les applications posées sur l’écran d’accueil.</p>
+    <ol>
+      <li>Dans Safari, touchez le bouton Partager.</li>
+      <li>Choisissez « Sur l’écran d’accueil », puis « Ajouter ».</li>
+      <li>Ouvrez Nous deux depuis sa nouvelle icône.</li>
+    </ol>
+    <p id="code-a-noter" hidden>Votre code, à saisir ensuite : <strong class="code"></strong></p>
+  </section>
+
+  <section id="entree" class="carte" hidden>
+    <img class="noeud" src="noeud.svg" alt="" width="200" height="150">
+    <h1 class="signature">Nous deux</h1>
+    <p>Une citation et une petite attention chaque jour, les mêmes sur vos deux téléphones.</p>
+    <form id="form-entree">
+      <label for="prenom">Votre prénom</label>
+      <input id="prenom" maxlength="30" autocomplete="given-name" required>
+      <div id="zone-code" hidden>
+        <label for="code">Le code de votre moitié</label>
+        <input id="code" class="code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH">
+      </div>
+      <button class="fort" id="valider">Créer notre espace</button>
+      <button type="button" class="lien" id="basculer">J’ai déjà un code</button>
+    </form>
+  </section>
+
+  <section id="jour" hidden>
+    <header><p id="date"></p><p id="noms"></p></header>
+    <figure class="citation carte">
+      <img class="noeud" src="noeud.svg" alt="" width="200" height="150">
+      <p class="signature" aria-hidden="true">Nous deux</p>
+      <blockquote id="citation"></blockquote>
+      <figcaption id="auteur"></figcaption>
+    </figure>
+    <div class="attention"><h2>La petite attention</h2><p id="attention"></p></div>
+
+    <div id="invitation" hidden>
+      <h2>Invitez votre moitié</h2>
+      <p>Sur son téléphone, il suffit d’ouvrir cette page et d’entrer ce code.</p>
+      <p class="code" id="mon-code"></p>
+      <button class="fort" id="partager">Envoyer l’invitation</button>
+    </div>
+
+    <div class="reglages">
+      <h2>Mes rappels</h2>
+      <div id="eteints">
+        <p id="bloques" hidden>Les notifications sont bloquées. Autorisez-les pour Nous deux dans les réglages de votre téléphone, puis revenez ici.</p>
+        <button class="fort" id="activer">Activer les rappels</button>
+      </div>
+      <div class="ligne"><input type="checkbox" id="on-citation"><label for="on-citation">Citation</label><input type="time" id="h-citation" aria-label="Heure de la citation" required></div>
+      <div class="ligne"><input type="checkbox" id="on-attention"><label for="on-attention">Petite attention</label><input type="time" id="h-attention" aria-label="Heure de la petite attention" required></div>
+      <div id="allumes" hidden><button id="essai">Recevoir un essai</button><button class="lien" id="couper">Couper les rappels</button></div>
+    </div>
+    <footer><span>Notre code : <span id="code-pied"></span></span><button class="lien" id="quitter">Quitter cet espace</button></footer>
+  </section>
+
+  <section id="panne" class="carte" hidden><h1>Pas de connexion</h1><p>La page du jour n’a pas pu se charger.</p><button class="fort" id="recharger">Réessayer</button></section>
+</main>
+<p id="avis" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>
