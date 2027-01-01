@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nous deux</title>
 <meta name="description" content="Une citation et une petite attention chaque jour, pour deux">
-<meta name="theme-color" content="#E9EDF7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14162B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBD3DF">
 <meta name="apple-mobile-web-app-title" content="Nous deux">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
@@ -14,8 +13,8 @@
 </head>
 <body>
 <main>
-  <section id="installer" hidden>
-    <div class="cercles" aria-hidden="true"><i></i><i></i></div>
+  <section id="installer" class="carte" hidden>
+    <img class="noeud" src="noeud.svg" alt="" width="200" height="150">
     <h1>Installez Nous deux sur votre iPhone</h1>
     <p>L’iPhone n’autorise les rappels que pour les applications posées sur l’écran d’accueil.</p>
     <ol>
@@ -26,9 +25,9 @@
     <p id="code-a-noter" hidden>Votre code, à saisir ensuite : <strong class="code"></strong></p>
   </section>
 
-  <section id="entree" hidden>
-    <div class="cercles" aria-hidden="true"><i></i><i></i></div>
-    <h1>Nous deux</h1>
+  <section id="entree" class="carte" hidden>
+    <img class="noeud" src="noeud.svg" alt="" width="200" height="150">
+    <h1 class="signature">Nous deux</h1>
     <p>Une citation et une petite attention chaque jour, les mêmes sur vos deux téléphones.</p>
     <form id="form-entree">
       <label for="prenom">Votre prénom</label>
@@ -44,12 +43,13 @@
 
   <section id="jour" hidden>
     <header><p id="date"></p><p id="noms"></p></header>
-    <figure class="citation">
-      <div class="cercles" aria-hidden="true"><i></i><i></i></div>
+    <figure class="citation carte">
+      <img class="noeud" src="noeud.svg" alt="" width="200" height="150">
+      <p class="signature" aria-hidden="true">Nous deux</p>
       <blockquote id="citation"></blockquote>
       <figcaption id="auteur"></figcaption>
     </figure>
-    <div class="attention"><h2>La petite attention du jour</h2><p id="attention"></p></div>
+    <div class="attention"><h2>La petite attention</h2><p id="attention"></p></div>
 
     <div id="invitation" hidden>
       <h2>Invitez votre moitié</h2>
@@ -71,7 +71,7 @@
     <footer><span>Notre code : <span id="code-pied"></span></span><button class="lien" id="quitter">Quitter cet espace</button></footer>
   </section>
 
-  <section id="panne" hidden><h1>Pas de connexion</h1><p>La page du jour n’a pas pu se charger.</p><button class="fort" id="recharger">Réessayer</button></section>
+  <section id="panne" class="carte" hidden><h1>Pas de connexion</h1><p>La page du jour n’a pas pu se charger.</p><button class="fort" id="recharger">Réessayer</button></section>
 </main>
 <p id="avis" role="status"></p>
 <script src="app.js"></script>
