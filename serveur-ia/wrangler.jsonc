@@ -1,0 +1,17 @@
+{
+  "name": "cairn-assistant",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // Garde les réglages changés dans le tableau de bord lors d'une mise à jour.
+  "keep_vars": true,
+  "vars": {
+    "ACTIF": "oui", // « non » coupe l'assistant en ligne ; l'application calcule alors sur l'appareil
+    "PAR_VISITEUR": "15", // réponses par visiteur et par jour
+    "TOTAL_JOUR": "100", // réponses par jour, tous visiteurs confondus
+    "ORIGINES": "https://hugonicolleau33-prog.github.io"
+  },
+  "durable_objects": { "bindings": [{ "name": "COMPTEUR", "class_name": "Compteur" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Compteur"] }]
+}

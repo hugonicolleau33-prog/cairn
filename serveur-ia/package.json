@@ -1,0 +1,28 @@
+{
+  "name": "cairn-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Serveur de l'assistant Cairn",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ANTHROPIC_API_KEY": {
+        "description": "Votre clé Claude, créée sur platform.claude.com. Elle reste secrète."
+      },
+      "MODELE": {
+        "description": "Le nom du modèle Claude à utiliser."
+      }
+    }
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
