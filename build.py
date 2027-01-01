@@ -14,7 +14,6 @@ r('<title>Cairn épargne et investissement</title>', """<title>Cairn, le simulat
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icone-180.png"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#000000">""")
 s = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis[^>]*>', '<link rel="stylesheet" href="../assets/police.css">', s)
 r("sans service financier réel ni conseil en investissement.</footer>", "sans service financier réel ni conseil en investissement. <a href=\"../\" style=\"color:inherit\">Accueil du site</a>, <a href=\"../mentions-legales.html\" style=\"color:inherit\">mentions légales</a>, <a href=\"../confidentialite.html\" style=\"color:inherit\">confidentialité</a>.</footer>")
-if not ia: r("'Calculé sur votre appareil';if(SRV", "'Calculé sur votre appareil';if(!SRV)$('#ias').insertAdjacentHTML('beforeend',' <a class=\"lk\" style=\"display:inline-block;min-height:0\" href=\"../#claude\">Essayer avec Claude</a>');if(SRV")
 if ia: r("const SRV=''", f"const SRV='{ia}'")
 assert 'https://' not in re.sub(r'<!--.*?-->', '', s).replace('https://api.kraken.com', '').replace(ia or '\0', ''), 'adresse externe restante'
 open('app/index.html', 'w', encoding='utf-8').write(s)

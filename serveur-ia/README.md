@@ -23,3 +23,7 @@ Le nombre de demandes du jour par visiteur, sous une empreinte brouillée et eff
 
 ## Vérifier
 `npm install && npm test` lance le serveur face à une fausse API, sans dépense.
+
+## Avant d'activer
+
+L'application parle d'un « prestataire d'IA américain, nommé dans la page Confidentialité ». Ajouter dans `confidentialite.html` le nom du prestataire (Anthropic), ce qui lui est envoyé et la durée de conservation, puis seulement remplir `adresse.txt`.
