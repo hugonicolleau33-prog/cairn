@@ -1,0 +1,16 @@
+{
+  "name": "nous-deux",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Une citation et une petite attention chaque jour, pour deux",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "http_ece": "^1.2.1",
+    "wrangler": "^4.177.0"
+  }
+}

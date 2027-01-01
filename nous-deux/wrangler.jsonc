@@ -1,0 +1,12 @@
+{
+  "name": "nous-deux",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [
+    { "name": "COUPLE", "class_name": "Couple" },
+    { "name": "CLES", "class_name": "Cles" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Couple", "Cles"] }]
+}

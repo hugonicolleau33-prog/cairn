@@ -1,0 +1,44 @@
+@font-face { font-family: 'Young Serif'; src: url(young-serif.woff2) format('woff2'); font-display: swap; }
+:root { color-scheme: light dark; --fond: #E9EDF7; --encre: #20223F; --doux: #565A7C; --trait: #C6CCE2; --champ: #F8F9FD; --abricot: #FF9A6B; --bleu: #7E9BFF; --fort: #20223F; --sur-fort: #F8F9FD; --melange: multiply; }
+@media (prefers-color-scheme: dark) { :root { --fond: #14162B; --encre: #ECEEFA; --doux: #A9AECF; --trait: #353958; --champ: #1E213D; --abricot: #C9623A; --bleu: #4460C8; --fort: #ECEEFA; --sur-fort: #14162B; --melange: screen; } }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--fond); color: var(--encre); font: 400 1.0625rem/1.5 system-ui, sans-serif; min-height: 100dvh; padding: calc(1.25rem + env(safe-area-inset-top)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); }
+main { max-width: 27rem; margin: auto; }
+h1, blockquote { font-family: 'Young Serif', Georgia, serif; font-weight: 400; text-wrap: balance; }
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 1.5rem 0 .75rem; }
+h2 { font-size: 1.0625rem; font-weight: 650; margin-bottom: .35rem; }
+ol { padding-left: 1.3rem; margin: 1rem 0; } li { margin: .5rem 0; }
+
+/* Deux cercles qui se recouvrent : la marque de l'application. */
+.cercles { display: flex; isolation: isolate; }
+.cercles i { width: 5.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--abricot); mix-blend-mode: var(--melange); }
+.cercles i + i { background: var(--bleu); margin-left: -2rem; }
+
+header { display: flex; justify-content: space-between; gap: 1rem; color: var(--doux); font-size: .95rem; }
+#date::first-letter { text-transform: uppercase; }
+.citation { position: relative; isolation: isolate; min-height: 23rem; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 2rem 0; }
+.citation .cercles { position: absolute; z-index: -1; inset: 50% auto auto 50%; translate: -50% -50%; opacity: .5; }
+.citation .cercles i { width: 15rem; } .citation .cercles i + i { margin-left: -6rem; }
+blockquote { font-size: 1.75rem; line-height: 1.28; } blockquote.long { font-size: 1.45rem; }
+figcaption { margin-top: 1rem; font-size: .95rem; }
+.attention, #invitation, .reglages { border-top: 1px solid var(--trait); padding: 1.35rem 0; }
+
+label { display: block; font-weight: 600; margin: 1.25rem 0 .35rem; }
+input { font: inherit; color: inherit; background: var(--champ); border: 1px solid var(--doux); border-radius: .7rem; padding: .65rem .8rem; min-height: 3rem; }
+form input { width: 100%; }
+.code { font-weight: 650; letter-spacing: .12em; white-space: nowrap; font-variant-numeric: tabular-nums; } #mon-code { font-size: 1.7rem; margin: .5rem 0 .25rem; }
+button { font: inherit; font-weight: 600; color: inherit; background: none; border: 1px solid var(--doux); border-radius: .7rem; min-height: 3rem; padding: .6rem 1.1rem; cursor: pointer; }
+.fort { width: 100%; background: var(--fort); color: var(--sur-fort); border-color: transparent; margin-top: 1rem; }
+.lien { border: 0; text-decoration: underline; text-underline-offset: .2em; font-weight: 500; }
+form .lien { width: 100%; margin-top: .25rem; }
+button:disabled { opacity: .55; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.ligne { display: flex; align-items: center; gap: .75rem; margin-top: .9rem; }
+.ligne label { margin: 0; flex: 1; font-weight: 500; padding: .7rem 0; }
+.ligne [type=checkbox] { width: 1.5rem; height: 1.5rem; min-height: 0; accent-color: var(--fort); }
+.ligne [type=time]:disabled { opacity: .45; }
+#allumes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-top: 1px solid var(--trait); padding-top: .75rem; color: var(--doux); font-size: .9rem; }
+footer .lien { padding-inline: 0; }
+#avis { position: fixed; inset: auto 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); max-width: 27rem; margin: auto; background: var(--fort); color: var(--sur-fort); border-radius: .7rem; padding: .8rem 1rem; } #avis:empty { display: none; }
